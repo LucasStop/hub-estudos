@@ -11,7 +11,8 @@ Sem UI própria (CLI, API, biblioteca): manter só as seções que existirem (sa
 Aprovado em 2026-12-08.
 - Produto: app de prazos, cartões e inglês para o estudo diário no iPhone.
 - Ícone: cartão de estudo com marcador ([design/brand/b00-opcoes.html](design/brand/b00-opcoes.html), opção C).
-- Cor de destaque: terracota `#C2410C`.
+- Cor de destaque: terracota `#C2410C` no claro e `#F97316` no escuro.
+- Lista de prazos: próxima entrega em destaque, atrasadas em faixa própria (texto e ícone) e demais em linha do tempo; alternador Lista/Calendário.
 - Tipografia: fonte do sistema (SF), com Dynamic Type.
 - Demais cores: semânticas da Apple, em claro e escuro.
 

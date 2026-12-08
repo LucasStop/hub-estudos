@@ -18,6 +18,7 @@ Fatia da semana 3: aba Prazos. Cartões e Inglês ganham histórias no início d
 | US-03 | Como estudante, quero ver o que vence primeiro | Dadas entregas abertas, quando abro a aba, então vejo ordenadas por data, com as atrasadas identificadas por texto e ícone. Posso concluir, editar e excluir. Sem entregas, há estado vazio com atalho para cadastrar. |
 | US-04 | Como estudante, quero ser avisado 48h e 24h antes | Dada uma entrega futura e permissão concedida, quando salvo, então os avisos ainda no futuro são agendados. Editar reagenda; concluir ou excluir cancela. Sem permissão, a tela informa que não haverá aviso. |
 | US-05 | Como estudante, quero um widget com os próximos prazos | Dado o widget na tela, quando altero uma entrega, então ele mostra as próximas 3 abertas; sem entregas, informa que não há prazos. |
+| US-06 | Como estudante, quero ver os prazos num calendário | Dado o alternador Lista/Calendário, quando escolho Calendário, então vejo o mês com os dias que têm entrega marcados; ao tocar num dia, vejo as entregas dele, ou a informação de que não há nenhuma. |
 
 ## Implementation Decisions
 - Plataforma e stack: iOS 17+, SwiftUI, SwiftData, WidgetKit, Speech, AVFoundation
