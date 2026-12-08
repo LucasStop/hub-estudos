@@ -46,6 +46,13 @@ struct PlannerTests {
         #expect(Style.sentence("dezembro de 2026") == "Dezembro de 2026")
     }
 
+    /// Regression: with one deadline the button said "entregas".
+    @Test func deletionCopyAgreesWithTheTotal() {
+        #expect(Planner.deletionCopy(deadlines: 1).button == "Excluir disciplina e entrega")
+        #expect(Planner.deletionCopy(deadlines: 3).button == "Excluir disciplina e 3 entregas")
+        #expect(Planner.deletionCopy(deadlines: 3).message == "3 entregas também serão excluídas.")
+    }
+
     @Test func monthGridPadsWholeWeeks() {
         // 1 December 2026 is a Tuesday: two blanks before it with Sunday first.
         let grid = Planner.monthGrid(containing: date(12, 8), calendar: calendar)

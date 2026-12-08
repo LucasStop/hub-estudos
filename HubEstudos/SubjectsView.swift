@@ -38,10 +38,11 @@ struct SubjectsView: View {
             titleVisibility: .visible,
             presenting: pendingDelete
         ) { subject in
-            Button("Excluir disciplina e entregas", role: .destructive) { library.delete(subject) }
+            Button(Planner.deletionCopy(deadlines: subject.deadlines.count).button, role: .destructive) {
+                library.delete(subject)
+            }
         } message: { subject in
-            let count = subject.deadlines.count
-            Text(count == 1 ? "1 entrega também será excluída." : "\(count) entregas também serão excluídas.")
+            Text(Planner.deletionCopy(deadlines: subject.deadlines.count).message)
         }
     }
 
