@@ -35,6 +35,13 @@ enum Planner {
         }
     }
 
+    /// Copy of the subject deletion dialog; the button and the message agree with the total.
+    static func deletionCopy(deadlines count: Int) -> (button: String, message: String) {
+        count == 1
+            ? ("Excluir disciplina e entrega", "1 entrega também será excluída.")
+            : ("Excluir disciplina e \(count) entregas", "\(count) entregas também serão excluídas.")
+    }
+
     static func byDay<Item: Dated>(_ items: [Item], calendar: Calendar) -> [Date: [Item]] {
         Dictionary(grouping: open(items)) { calendar.startOfDay(for: $0.due) }
     }
