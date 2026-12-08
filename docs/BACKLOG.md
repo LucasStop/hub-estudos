@@ -83,3 +83,10 @@ pai: mvp
 depende: ci, testing, architecture, telas, api
 
 <PREENCHER: copiar a história e o critério de aceite do PRD. Uma issue por história; ajustar `depende:` (outras histórias ou só o que ela precisa).>
+
+## feat(widget): widget interativo
+id: widget-interativo
+labels: feature
+pai: mvp
+
+Pedido em 2026-12-08, para depois da aba Prazos. Começar por concluir uma entrega direto no widget (App Intents, iOS 17). Precisa de protótipo aprovado antes do código.

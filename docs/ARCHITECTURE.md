@@ -22,7 +22,10 @@ Salvar, editar, concluir ou excluir grava no SwiftData, recalcula os avisos e re
 - App e widget compartilham o banco por App Group.
 - O iOS guarda no máximo 64 notificações pendentes: a cada mudança e abertura do app, reagenda só as 64 mais próximas.
 - Projeto gerado por XcodeGen (`project.yml`).
+- Toda escrita passa por `Library`, que salva, reagenda os avisos e recarrega o widget.
+- O banco é o arquivo `Prazos.store` no App Group.
+- O time de assinatura fica em `Config/Local.xcconfig`, fora do git.
 
 ## Riscos
-- App Group e widget com a assinatura gratuita: validar no iPhone antes das telas.
+- App Group e widget com a assinatura gratuita: validado no iPhone em 2026-12-08.
 - Instalação direta pelo Xcode, que expira em 7 dias. TestFlight fica para depois, se o app entrar em uso.
