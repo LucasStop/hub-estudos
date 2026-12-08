@@ -33,3 +33,7 @@ build.noindex/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+
+# Gerado pelo XcodeGen
+*.xcodeproj/
+Config/Local.xcconfig

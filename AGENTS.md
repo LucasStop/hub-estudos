@@ -26,18 +26,16 @@ Perfil: monolito · Stack: Swift (SwiftUI, XcodeGen) (ver `.projeto.yml`)
 
 ## Comandos
 - Instalar: `brew install xcodegen swiftlint && xcodegen generate`
-- Dev: `xcodebuild -scheme <PREENCHER: scheme> -destination 'platform=macOS' build` (painel na porta 3000, site na 3001)
-- Build: `xcodebuild -scheme <PREENCHER: scheme> -configuration Release build`
-- Testes: `xcodebuild test -scheme <PREENCHER: scheme> -destination 'platform=macOS'` · E2E: `xcodebuild test -scheme <PREENCHER: scheme de UI tests> -destination 'platform=macOS'`
-- Lint/typecheck: `swiftlint --strict`
+- Assinar no aparelho: criar `Config/Local.xcconfig` com `DEVELOPMENT_TEAM = <id>` e marcar o App Group uma vez no Xcode, nos dois targets
+- Testes: `xcodebuild test -scheme HubEstudos -destination 'platform=iOS Simulator,name=<iPhone>'`
+- E2E: `xcodebuild test -scheme HubEstudosUITests -destination 'platform=iOS Simulator,name=<iPhone>'`
+- Lint: `swiftlint --strict`
 
 ## Convenções
-- Swift <PREENCHER: versão> + SwiftUI (AppKit/UIKit onde preciso); projeto gerado por XcodeGen (`project.yml` é a fonte, `.xcodeproj` não se edita à mão); alvo <PREENCHER: macOS 14+ | iOS 17+>.
-- Lógica em ViewModels/serviços testáveis, sem dependência de SwiftUI; efeitos de sistema (arquivo, processo, rede) atrás de protocolo para trocar por fake nos testes.
-- Estrutura: `<App>/` (código), `<App>Tests/`, `<App>UITests/`, `project.yml`, `design/`.
-- Depois de build/release, apagar `build.noindex/` e DerivedData; o app instalado fica só em `~/Applications/<App>.app`.
-- Distribuição: <PREENCHER: sem assinatura (uso pessoal) | notarização>.
-- <PREENCHER: convenções específicas deste projeto>
+- Swift 6, SwiftUI, alvo iOS 17+; `project.yml` é a fonte e `.xcodeproj` não se edita à mão.
+- Regra pura em `Shared/Planner.swift`; escrita só por `Library`; efeito de sistema atrás de protocolo.
+- Toda `View` tem `#Preview`; dados de exemplo em `HubEstudos/PreviewData.swift`.
+- Depois de build ou instalação, apagar `build.noindex/`.
 
 ## Notas do projeto
 - Brief do projeto: [docs/brief.md](docs/brief.md).

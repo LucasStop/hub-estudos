@@ -14,3 +14,8 @@ Estático: `swiftlint --strict`, compilador Swift 6 e gitleaks. Contraste e Dyna
 
 ## Rastreabilidade
 US-01 a US-03: unitário e integração, mais a jornada E2E. US-04: unitário do plano de avisos, fake e aparelho. US-05: unitário da seleção e aparelho. US-06: unitário do agrupamento por dia (fuso, virada de mês) e previews.
+
+## Como rodar
+- `xcodegen generate`
+- Unitários e integração: `xcodebuild test -scheme HubEstudos -destination 'platform=iOS Simulator,name=<iPhone>'`
+- Jornada E2E: `xcodebuild test -scheme HubEstudosUITests -destination 'platform=iOS Simulator,name=<iPhone>'`

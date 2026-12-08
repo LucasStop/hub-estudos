@@ -1,0 +1,60 @@
+import Foundation
+
+/// Anything with a due date that can be finished.
+protocol Dated {
+    var due: Date { get }
+    var isDone: Bool { get }
+}
+
+/// Pure rules of the deadlines tab: no SwiftUI, no storage, clock and calendar injected.
+enum Planner {
+    static let maxPendingReminders = 64
+
+    static func open<Item: Dated>(_ items: [Item]) -> [Item] {
+        items.filter { !$0.isDone }.sorted { $0.due < $1.due }
+    }
+
+    static func split<Item: Dated>(_ items: [Item], now: Date) -> (overdue: [Item], upcoming: [Item]) {
+        let sorted = open(items)
+        return (sorted.filter { $0.due < now }, sorted.filter { $0.due >= now })
+    }
+
+    static func days(from now: Date, to due: Date, calendar: Calendar) -> Int {
+        let start = calendar.startOfDay(for: now)
+        let end = calendar.startOfDay(for: due)
+        return calendar.dateComponents([.day], from: start, to: end).day ?? 0
+    }
+
+    static func relative(days: Int) -> String {
+        switch days {
+        case 0: "Hoje"
+        case 1: "Amanhã"
+        case -1: "Ontem"
+        case ..<0: "Há \(-days) dias"
+        default: "Em \(days) dias"
+        }
+    }
+
+    static func byDay<Item: Dated>(_ items: [Item], calendar: Calendar) -> [Date: [Item]] {
+        Dictionary(grouping: open(items)) { calendar.startOfDay(for: $0.due) }
+    }
+
+    /// Days of the month, padded with `nil` so that every row has seven cells.
+    static func monthGrid(containing date: Date, calendar: Calendar) -> [Date?] {
+        guard let month = calendar.dateInterval(of: .month, for: date),
+              let count = calendar.range(of: .day, in: .month, for: date)?.count
+        else { return [] }
+        let leading = (calendar.component(.weekday, from: month.start) - calendar.firstWeekday + 7) % 7
+        let days = (0..<count).map { calendar.date(byAdding: .day, value: $0, to: month.start) }
+        let trailing = (7 - (leading + count) % 7) % 7
+        return Array(repeating: nil, count: leading) + days + Array(repeating: nil, count: trailing)
+    }
+
+    /// Moments when the widget text changes without any data change: due times and midnight.
+    static func refreshDates(now: Date, dues: [Date], calendar: Calendar) -> [Date] {
+        let today = calendar.startOfDay(for: now)
+        let midnight = calendar.date(byAdding: .day, value: 1, to: today) ?? now.addingTimeInterval(86_400)
+        let passing = dues.filter { $0 > now && $0 < midnight }.map { $0.addingTimeInterval(1) }
+        return [now] + passing.sorted() + [midnight]
+    }
+}

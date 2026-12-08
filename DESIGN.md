@@ -21,32 +21,17 @@ Aprovado em 2026-12-08.
 
 ## 3. Tokens
 
-Tokens vivem em código em `<PREENCHER: caminho, ex.: src/styles/tokens.css | tailwind.config.ts | Assets.xcassets>`. Este arquivo documenta; o código é a implementação. Componente nunca usa valor literal, só token.
+Tokens vivem em [Shared/Style.swift](Shared/Style.swift) e no asset `Accent`. Componente nunca usa cor literal.
 
 ### 3.1 Cor
-Camada primitiva (paleta) e camada semântica (uso). Componentes só consomem a semântica.
 
-| Token semântico | Claro | Escuro | Uso |
+| Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `background` | <#hex> | <#hex> | Fundo da página |
-| `surface` | <#hex> | <#hex> | Cartões, painéis, popovers |
-| `surface-raised` | <#hex> | <#hex> | Modais, menus, elementos elevados |
-| `foreground` | <#hex> | <#hex> | Texto principal |
-| `muted` | <#hex> | <#hex> | Texto secundário, metadados |
-| `border` | <#hex> | <#hex> | Divisórias e bordas |
-| `primary` | <#hex> | <#hex> | Ação principal, links, foco |
-| `primary-hover` | <#hex> | <#hex> | Hover e active do primário |
-| `primary-foreground` | <#hex> | <#hex> | Texto sobre o primário |
-| `success` | <#hex> | <#hex> | Confirmação |
-| `warning` | <#hex> | <#hex> | Atenção |
-| `danger` | <#hex> | <#hex> | Erro, ação destrutiva |
-| `info` | <#hex> | <#hex> | Informação neutra |
-| `focus-ring` | <#hex> | <#hex> | Anel de foco de teclado |
-| `disabled` | <#hex> | <#hex> | Controle desabilitado |
-
-- Dark mode: <PREENCHER: sim | não. Se sim, tokens semânticos trocam por tema; mesma hierarquia nos dois modos>
-- Contraste: texto >= 4,5:1 (3:1 para texto grande e ícones de UI) contra o fundo, nos dois modos. Cor nunca é o único sinal de estado (acompanhar de ícone ou texto).
-- Dados/gráficos: <PREENCHER: paleta categórica, sequencial e divergente, ou N/A>
+| `accent` | `#C2410C` | `#F97316` | Ação principal e próxima entrega |
+| `onAccent` | `#FFFFFF` | `#1A0A02` | Texto sobre o destaque |
+| `danger` | `#C4001D` | `#FF6961` | Atraso e erro, sempre com texto e ícone |
+| `card`, `background` | sistema | sistema | Superfícies agrupadas |
+| `subjectPalette` | 5 cores | 5 cores | Marca de disciplina, sempre ao lado do nome |
 
 ### 3.2 Tipografia
 - Display/heading: <PREENCHER> · Corpo: <PREENCHER> · Mono: <PREENCHER>
@@ -88,21 +73,15 @@ Camada primitiva (paleta) e camada semântica (uso). Componentes só consomem a 
 
 Todo componente documenta: anatomia, variantes, tamanhos, estados e comportamento. Estados obrigatórios: padrão, hover, foco visível, ativo/pressionado, desabilitado, carregando, erro, vazio (quando faz sentido).
 
-| Componente | Variantes | Tamanhos | Estados cobertos | Código | Teste |
-|---|---|---|---|---|---|
-| Botão | primary, secondary, ghost, destructive | sm, md, lg | todos | <PREENCHER: caminho> | componente + visual |
-| Campo de texto | padrão, com ícone, com ajuda | md | padrão, foco, erro, desabilitado | | componente + a11y |
-| Seleção (select, checkbox, radio, switch) | | | | | |
-| Link | | | | | |
-| Cartão / painel | | | | | |
-| Tabela / lista | | | vazio, carregando, erro | | |
-| Navegação (barra, abas, breadcrumb) | | | ativo, colapsado | | |
-| Modal / diálogo / popover | | | | | |
-| Toast / alerta / banner | | | | | |
-| Avatar / selo / tag | | | | | |
-| <PREENCHER: componentes específicos do produto> | | | | | |
-
-Por componente, registrar em `design/components.md` (ou Storybook) a anatomia e a regra de uso; o que não tiver variante documentada não existe.
+| Componente | Estados | Código |
+|---|---|---|
+| Cartão da próxima entrega | padrão | `HubEstudos/DeadlineComponents.swift` |
+| Faixa de atraso | atrasada | `HubEstudos/DeadlineComponents.swift` |
+| Linha de entrega | com e sem data | `HubEstudos/DeadlineComponents.swift` |
+| Aviso sem permissão | negada | `HubEstudos/DeadlineComponents.swift` |
+| Grade do mês | hoje, selecionado, com entrega, atrasado | `HubEstudos/CalendarView.swift` |
+| Erro de campo | erro | `HubEstudos/DeadlineFormView.swift` |
+| Widget médio | cheio, vazio, falha de leitura | `HubEstudosWidget/DeadlinesWidget.swift` |
 
 ## 5. Padrões de interface
 - Formulários: rótulo sempre visível, validação ao sair do campo, mensagem de erro ao lado do campo e acionável, foco vai para o primeiro erro.
