@@ -13,4 +13,4 @@ Status: aprovada em 2026-12-08
 Estático: `swiftlint --strict`, compilador Swift 6 e gitleaks. Contraste e Dynamic Type na revisão manual. Sem snapshot testing e sem gate de cobertura. Migração de esquema ganha teste quando existir a segunda versão. Bug corrigido entra com teste de regressão.
 
 ## Rastreabilidade
-US-01 a US-03: unitário e integração, mais a jornada E2E. US-04: unitário do plano de avisos, fake e aparelho. US-05: unitário da seleção e aparelho.
+US-01 a US-03: unitário e integração, mais a jornada E2E. US-04: unitário do plano de avisos, fake e aparelho. US-05: unitário da seleção e aparelho. US-06: unitário do agrupamento por dia (fuso, virada de mês) e previews.

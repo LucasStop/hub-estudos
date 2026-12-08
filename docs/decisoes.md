@@ -6,3 +6,4 @@
 - 2026-11-30: iOS: testar sempre em dispositivo físico antes de fechar uma tarefa.
 - 2026-12-08: Instalação direta no iPhone, sem TestFlight por enquanto. Se o app ficar bom e entrar em uso, publicar pela conta de desenvolvedor de um amigo.
 - 2026-12-08: Identidade aprovada: ícone C (cartão marcado), terracota #C2410C, fonte e cores semânticas do sistema.
+- 2026-12-08: Telas T01 a T05 aprovadas em claro e escuro: lista com próxima entrega em destaque, calendário dentro da aba Prazos e componentes nativos do iOS.
