@@ -4,7 +4,7 @@ Fluxo e regras em [README.md](README.md). Tela só vai para desenvolvimento com 
 
 | ID | Tela / fluxo | História (PRD) | Estados prototipados | Protótipo | Status | Aprovada em | Notas |
 |---|---|---|---|---|---|---|---|
-| B00 | Identidade visual: logo ou ícone, paleta e tipografia (`DESIGN.md` §1 e `brand/`) | todas | n/a | brand/ | rascunho | | Aprovar antes da primeira tela |
+| B00 | Identidade visual: logo ou ícone, paleta e tipografia (`DESIGN.md` §1 e `brand/`) | todas | ícone do app | [brand/b00-opcoes.html](brand/b00-opcoes.html) | aprovada | 2026-12-08 | opção C (cartão marcado) entre 3 |
 | T01 | <PREENCHER: ex.: Login> | US-01 | padrão, erro, carregando | <link ou prototypes/t01-login.html> | rascunho | | |
 | T02 | | | | | rascunho | | |
 

@@ -28,4 +28,4 @@ SwiftUI, SwiftData, WidgetKit, repetição espaçada (SM-2), Speech e AVFoundati
 - Semana 7: inglês com gravação e transcrição.
 
 ## Definição de pronto
-- Hub no iPhone via TestFlight com widget; flashcards gerados de notas reais; coach grava, transcreve e corrige.
+- Hub instalado no iPhone com widget; flashcards gerados de notas reais; coach grava, transcreve e corrige.

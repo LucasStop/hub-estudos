@@ -8,13 +8,12 @@ Status do design system: <PREENCHER: rascunho | aprovado em AAAA-MM-DD>
 Sem UI própria (CLI, API, biblioteca): manter só as seções que existirem (saída de terminal, mensagens, docs, e-mails) e marcar as demais como "N/A".
 
 ## 1. Brand
-- Produto: <PREENCHER: o que é, em 1 linha>
-- Público: <PREENCHER: quem usa e em que contexto (desktop, celular, uso diário ou ocasional)>
-- Personalidade: <PREENCHER: 3-5 adjetivos>
-- Conceito visual: <PREENCHER: a ideia central que ancora ícone, cor e forma>
-- Referências que gosto: <PREENCHER: produtos/sites cujo visual serve de norte, com o que pegar de cada um>
-- Anti-referências: <PREENCHER: o que evitar>
-- Logo / ícone: <PREENCHER: arquivos em design/brand/ e regras de uso: área livre, tamanho mínimo, fundos permitidos>
+Aprovado em 2026-12-08.
+- Produto: app de prazos, cartões e inglês para o estudo diário no iPhone.
+- Ícone: cartão de estudo com marcador ([design/brand/b00-opcoes.html](design/brand/b00-opcoes.html), opção C).
+- Cor de destaque: terracota `#C2410C`.
+- Tipografia: fonte do sistema (SF), com Dynamic Type.
+- Demais cores: semânticas da Apple, em claro e escuro.
 
 ## 2. Princípios de design
 - <PREENCHER: 3-5 princípios que desempatam decisões, ex.: "denso e rápido antes de bonito", "nunca esconder erro">

@@ -1,72 +1,28 @@
 # Arquitetura — Hub de Estudos
 
-Visão das partes do sistema e de como se conectam. Cada parte aqui ganha uma linha em [TESTING.md](TESTING.md). Decisões difíceis de reverter viram ADR em [adr/](adr/).
-Parte com UI tem suas telas em [../design/telas.md](../design/telas.md).
+Status: aprovada em 2026-12-08
 
-Status: <PREENCHER: rascunho | aprovada em AAAA-MM-DD>
+Cobre a aba Prazos. Cartões e Inglês entram aqui antes de ganharem código.
 
-## 1. Contexto
-- O que o sistema faz: <PREENCHER: 2-3 linhas, ligando ao PRD>
-- Quem usa e quem integra: <PREENCHER: usuários, sistemas externos>
-- Restrições: <PREENCHER: prazo, custo, plataforma, LGPD, offline, desempenho>
+## Partes
 
-## 2. Partes do sistema
+| Parte | Responsabilidade | Tecnologia | Depende de |
+|---|---|---|---|
+| Telas | Aba Prazos, formulários, estados | SwiftUI (iOS 17+) | Domínio, Persistência |
+| Domínio | Ordenação, atraso, validação, plano de avisos | Swift puro | - |
+| Persistência | Disciplina e Entrega | SwiftData com `VersionedSchema`, em App Group | - |
+| Avisos | Agendar e cancelar notificações locais | `UNUserNotificationCenter` atrás de protocolo | Domínio |
+| Widget | Próximas 3 entregas | WidgetKit | Persistência, Domínio |
 
-Inventário. Marcar `-` quando a parte não existe.
+## Fluxo
+Salvar, editar, concluir ou excluir grava no SwiftData, recalcula os avisos e recarrega o widget.
 
-| Parte | Responsabilidade | Tecnologia | Dono / pasta | Depende de | Dado sensível? |
-|---|---|---|---|---|---|
-| Interface (web / mobile / nativo) | <PREENCHER> | <PREENCHER> | <PREENCHER> | API | |
-| API / backend | | | | Domínio, Persistência | |
-| Domínio / regras de negócio | | | | | |
-| Persistência (banco, cache, arquivos) | | | | | |
-| Autenticação e permissões | | | | | |
-| Integrações externas | | | | | |
-| Jobs, filas, agendamentos | | | | | |
-| CLI / automações | | | | | |
-| Dados / ETL / ML | | | | | |
-| Infra, deploy e observabilidade | | | | | |
+## Decisões
+- Sem rede, conta ou servidor: os dados ficam no aparelho.
+- App e widget compartilham o banco por App Group.
+- O iOS guarda no máximo 64 notificações pendentes: a cada mudança e abertura do app, reagenda só as 64 mais próximas.
+- Projeto gerado por XcodeGen (`project.yml`).
 
-## 3. Diagrama
-
-```mermaid
-flowchart LR
-  U[Usuário] --> UI[Interface]
-  UI --> API[API]
-  API --> D[Domínio]
-  D --> DB[(Banco)]
-  API --> EXT[Integração externa]
-```
-
-<PREENCHER: ajustar às partes reais.>
-
-## 4. Fluxos principais
-- <PREENCHER: fluxo 1, passo a passo entre as partes (liga a uma história do PRD)>
-
-## 5. Dados
-- Entidades principais e relações: <PREENCHER: ou link para schema/ERD>
-- Retenção, backup e migração: <PREENCHER>
-
-## 6. Segurança e privacidade
-- Autenticação / autorização: <PREENCHER>
-- Segredos: variáveis de ambiente, nunca no repositório. Lista em `.env.example`.
-- Dados pessoais e LGPD: <PREENCHER>
-
-## 7. Ambientes e deploy
-- Ambientes: <PREENCHER: local, preview por PR, produção>
-- Portas locais: painel `3000`, site `3001` (regra global).
-- Deploy: <PREENCHER>; rollback: <PREENCHER>.
-
-## 8. Qualidade e operação
-- Estratégia de testes: [TESTING.md](TESTING.md).
-- Observabilidade (logs, métricas, alertas): <PREENCHER>
-- Requisitos não funcionais com meta: <PREENCHER: desempenho, disponibilidade, acessibilidade>
-
-## 9. Riscos e dívida conhecida
-- <PREENCHER: risco, impacto, mitigação>
-
-## 10. Decisões (ADR)
-
-| ADR | Decisão | Status |
-|---|---|---|
-| [0001](adr/0001-exemplo.md) | <PREENCHER> | proposta |
+## Riscos
+- App Group e widget com a assinatura gratuita: validar no iPhone antes das telas.
+- Instalação direta pelo Xcode, que expira em 7 dias. TestFlight fica para depois, se o app entrar em uso.
