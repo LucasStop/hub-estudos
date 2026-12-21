@@ -51,3 +51,14 @@ Status: provisório, pendente de revisão (2026-12-21)
 | P9 | Sem estado de carregando: arquivo limitado a 5 MB | Indicador durante a importação | Baixo |
 | P10 | Mesmo padrão das telas T01 a T05: componentes do kit iOS e cores fixas nos quadros, sem variáveis próprias | Criar variáveis de cor no arquivo para todas as telas | Médio: refazer T01 a T11 |
 | P11 | Ícones em caractere (▤, ✓), como nas telas anteriores | SF Symbols | Baixo; o app usa SF Symbols de qualquer forma |
+
+## Script gerador (scripts/generate_cards.py)
+
+Status: provisório, pendente de revisão (2026-12-21)
+
+| # | Escolha | Alternativa | Custo de mudar |
+|---|---|---|---|
+| S1 | Implementado em Python 3 stdlib (sem dependências externas) | Script shell + `jq` | Baixo |
+| S2 | Saída padrão fora do git em `~/Documents/HubEstudos/cartoes.json`, reutilizando o próprio arquivo anterior para preservar IDs | Exigir `--output` sempre ou manter pasta com histórico | Baixo |
+| S3 | Executa `claude -p --tools "" --no-session-persistence --output-format text` com notas delimitadas em `<notes>` como dado passivo | Usar `--json-schema` do CLI | Baixo |
+| S4 | Qualquer ID ausente do JSON anterior (inclusive inventado pelo modelo) recebe `uuid4` gerado no script; ID anterior duplicado na saída aborta sem gravar | Gerar novo UUID também na duplicata | Baixo |

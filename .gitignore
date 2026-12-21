@@ -37,3 +37,11 @@ xcuserdata/
 # Gerado pelo XcodeGen
 *.xcodeproj/
 Config/Local.xcconfig
+
+# Script de cartões (saídas e cache Python)
+__pycache__/
+*.pyc
+scripts/out/
+scripts/output/
+cartoes.json
+*.cards.json
