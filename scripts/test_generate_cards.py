@@ -348,5 +348,22 @@ class GenerateCardsTests(unittest.TestCase):
         self.assertIn(f"</previous_cards_{nonce}>", prompt_a)
 
 
+import generate_cards as generator
+
+
+class KeepOmittedCardsTest(unittest.TestCase):
+    def test_omitted_previous_card_stays_with_same_id(self) -> None:
+        payload = {"formatVersion": 1, "decks": [{"subject": "A", "cards": [{"id": "1", "front": "f", "back": "b"}]}]}
+        previous = [
+            {"id": "1", "subject": "A", "front": "old", "back": "old"},
+            {"id": "2", "subject": "A", "front": "f2", "back": "b2"},
+            {"id": "3", "subject": "B", "front": "f3", "back": "b3"},
+        ]
+        generator.keep_omitted_cards(payload, previous)
+        self.assertEqual([c["id"] for c in payload["decks"][0]["cards"]], ["1", "2"])
+        self.assertEqual(payload["decks"][0]["cards"][0]["front"], "f")
+        self.assertEqual(payload["decks"][1]["cards"][0]["id"], "3")
+
+
 if __name__ == "__main__":
     unittest.main()

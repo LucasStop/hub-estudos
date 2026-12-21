@@ -24,7 +24,7 @@ O ID identifica o cartão para sempre e é a única chave do progresso.
 
 - O mesmo cartão mantém o mesmo ID em toda geração, mesmo com texto reescrito ou outra disciplina.
 - ID não é reutilizado para outro assunto e não é derivado do texto de `front` ou `back`, que o modelo reescreve a cada execução.
-- O script guarda o JSON anterior, pede o reaproveitamento dos IDs e valida o resultado; cartão realmente novo recebe um UUID gerado pelo script, não pelo modelo.
+- O script guarda o JSON anterior, pede o reaproveitamento dos IDs e valida o resultado; cartão realmente novo recebe um UUID gerado pelo script, não pelo modelo. Cartão do JSON anterior que o modelo omitir continua no arquivo, para o ID não se perder.
 
 ## Como o app aplica
 - Disciplina: comparada pelo nome sem diferenciar maiúsculas e acentos. Sem correspondência, é criada. Com mais de uma, o cartão que já está numa delas fica onde está; um cartão novo vai para a de menor `colorIndex`, e um empate é arbitrário. Dois `decks` com o mesmo nome são somados.
