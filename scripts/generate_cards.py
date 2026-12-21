@@ -167,7 +167,7 @@ def invoke_claude(
         "-p",
         "--tools",
         "",
-        "--no-session-persistence",
+        "--no-session-persistence", "--strict-mcp-config", "--safe-mode",
         "--output-format",
         "text",
     ]

@@ -167,6 +167,8 @@ class GenerateCardsTests(unittest.TestCase):
             argv = invocation["argv"]
             self.assertIn("-p", argv)
             self.assertIn("--no-session-persistence", argv)
+            self.assertIn("--strict-mcp-config", argv)
+            self.assertIn("--safe-mode", argv)
             tools_idx = argv.index("--tools")
             self.assertEqual(argv[tools_idx + 1], "")
             self.assertIn("Zorvan", invocation["stdin"])
