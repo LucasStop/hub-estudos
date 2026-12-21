@@ -35,11 +35,28 @@ enum Planner {
         }
     }
 
+    /// "amanhã" or "em 6 dias", for the middle of a sentence.
+    static func when(_ date: Date, from now: Date, calendar: Calendar) -> String {
+        relative(days: days(from: now, to: date, calendar: calendar)).lowercased()
+    }
+
     /// Copy of the subject deletion dialog; the button and the message agree with the total.
-    static func deletionCopy(deadlines count: Int) -> (button: String, message: String) {
-        count == 1
+    static func deletionCopy(deadlines count: Int, cards: Int = 0) -> (button: String, message: String) {
+        if cards > 0 { return cardDeletionCopy(deadlines: count, cards: cards) }
+        return count == 1
             ? ("Excluir disciplina e entrega", "1 entrega também será excluída.")
             : ("Excluir disciplina e \(count) entregas", "\(count) entregas também serão excluídas.")
+    }
+
+    private static func cardDeletionCopy(deadlines: Int, cards: Int) -> (button: String, message: String) {
+        let cardText = cards == 1 ? "1 cartão" : "\(cards) cartões"
+        let lost = "com o progresso de estudo."
+        guard deadlines > 0 else {
+            let verb = cards == 1 ? "será excluído" : "serão excluídos"
+            return ("Excluir disciplina e \(cardText)", "\(cardText) também \(verb), \(lost)")
+        }
+        let deadlineText = deadlines == 1 ? "1 entrega" : "\(deadlines) entregas"
+        return ("Excluir disciplina e tudo", "\(deadlineText) e \(cardText) também serão excluídos, \(lost)")
     }
 
     static func byDay<Item: Dated>(_ items: [Item], calendar: Calendar) -> [Date: [Item]] {

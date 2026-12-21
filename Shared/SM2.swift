@@ -58,6 +58,11 @@ enum SM2 {
         }
     }
 
+    /// Earliest day still ahead, or `nil` when no studied card is waiting.
+    static func nextReview(of states: [State], after now: Date) -> Date? {
+        states.compactMap(\.nextReview).filter { $0 > now }.min()
+    }
+
     /// The queue after the current card was answered.
     static func advance<Item>(_ queue: [Item], grade: Grade) -> [Item] {
         guard let current = queue.first else { return [] }

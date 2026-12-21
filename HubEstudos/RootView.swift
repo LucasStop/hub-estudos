@@ -6,7 +6,7 @@ struct RootView: View {
         TabView {
             DeadlinesView()
                 .tabItem { Label("Prazos", systemImage: "clock") }
-            ComingSoonView(title: "Cartões")
+            CardsView()
                 .tabItem { Label("Cartões", systemImage: "rectangle.stack") }
             ComingSoonView(title: "Inglês")
                 .tabItem { Label("Inglês", systemImage: "waveform") }
@@ -24,9 +24,9 @@ struct ComingSoonView: View {
 }
 
 #Preview("App com dados") {
-    PreviewData.host(filled: true) { RootView() }
+    PreviewData.host(filled: true, cards: .due) { RootView() }
 }
 
 #Preview("Em breve") {
-    ComingSoonView(title: "Cartões")
+    ComingSoonView(title: "Inglês")
 }

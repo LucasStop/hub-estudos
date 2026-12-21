@@ -91,4 +91,13 @@ struct ReminderPlanTests {
         #expect(plan.count == 64)
         #expect(plan.first?.fireDate == date(12, 9))
     }
+
+    @Test func deletionCopyCountsTheCards() {
+        #expect(Planner.deletionCopy(deadlines: 0, cards: 18).button == "Excluir disciplina e 18 cartões")
+        #expect(Planner.deletionCopy(deadlines: 0, cards: 1).message
+            == "1 cartão também será excluído, com o progresso de estudo.")
+        let both = Planner.deletionCopy(deadlines: 1, cards: 1)
+        #expect(both.button == "Excluir disciplina e tudo")
+        #expect(both.message == "1 entrega e 1 cartão também serão excluídos, com o progresso de estudo.")
+    }
 }
