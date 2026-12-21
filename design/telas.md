@@ -10,8 +10,16 @@ Fluxo e regras em [README.md](README.md). Tela só vai para desenvolvimento com 
 | T03 | Disciplinas | US-01 | padrão, vazio, confirmação de exclusão | [Figma](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=6-631) | implementada | 2026-12-08 | |
 | T04 | Widget de próximos prazos | US-05 | padrão, vazio | [Figma](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=6-681) | implementada | 2026-12-08 | |
 | T05 | Prazos: calendário | US-06 | dia com entrega, claro e escuro | [Figma](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=6-336) | implementada | 2026-12-08 | alternador Lista/Calendário dentro de Prazos |
+| T06 | Cartões: baralhos | US-09, US-11 | padrão, nada para hoje, vazio | [claro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1151), [escuro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2633), [claro nada para hoje](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1312), [escuro nada para hoje](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2735), [claro vazio](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1471), [escuro vazio](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2838) | em revisão | |  |
+| T07 | Sessão de estudo | US-10 | frente, verso | [claro frente](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1565), [escuro frente](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2892), [claro verso](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1665), [escuro verso](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2932) | em revisão | | tela cheia, sem abas |
+| T08 | Fim da sessão | US-10 | padrão | [claro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1783), [escuro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2990) | em revisão | |  |
+| T09 | Resultado da importação | US-07, US-08 | padrão | [claro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1878), [escuro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-3023) | em revisão | | escolha do arquivo usa o seletor do sistema, sem protótipo |
+| T10 | Erro de arquivo | US-11 | erro (ID repetido) | [claro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2047), [escuro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-3100) | em revisão | | os demais erros de [API.md](../docs/API.md) mudam só o texto |
+| T11 | Excluir disciplina com cartões | US-09 | com entregas e cartões, só cartões | [claro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2228), [escuro](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-3181), [claro só cartões](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2339), [escuro só cartões](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-3292) | em revisão | | acrescenta estados à T03 |
 
 Capturas da implementação em [screenshots/](screenshots/). Diferenças do protótipo em T03: linhas sem seta (renomear disciplina não está no PRD). T02 ganhou o atalho "Gerenciar disciplinas", para o primeiro cadastro não travar.
+
+Protótipos de T06 a T11 na página "Cartões - telas (claro e escuro)" do Figma, com capturas `proto-t*.png` em [screenshots/](screenshots/) (as demais capturas são da implementação).
 
 Estados: padrão, vazio, carregando, erro (marcar os que se aplicam e foram prototipados).
 Status: rascunho, em revisão, aprovada, implementada.
@@ -21,3 +29,4 @@ Status: rascunho, em revisão, aprovada, implementada.
 | Fluxo | Telas | Protótipo navegável | Status |
 |---|---|---|---|
 | Cadastrar e acompanhar prazos | T01, T02, T03, T05 | [Figma](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=6-1698) | aprovada |
+| Importar e estudar cartões | T06 a T11 | sem protótipo navegável; [seção clara](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-1150), [seção escura](https://www.figma.com/design/RYB6BIonY9mpivgmOJ0Qs0?node-id=16-2632) | em revisão |
