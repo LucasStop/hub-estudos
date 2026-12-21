@@ -25,6 +25,10 @@ Status: provisório, pendente de revisão (2026-12-21)
 | 19 | ID de 1 a 64 caracteres em `A-Z a-z 0-9 . _ -`; campos desconhecidos são ignorados | Só UUID; recusar campo extra | Apertar a regra sobe `formatVersion` |
 | 20 | Migração bloqueada se a cópia do banco V1 falhar | Migrar mesmo sem cópia | Baixo antes da primeira instalação da V2 |
 | 21 | `API.md` deixa de ser modelo de API HTTP e vira o contrato do arquivo | Contrato em arquivo próprio, `API.md` como não se aplica | Baixo: mover o texto |
+| 22 | No resultado, "atualizado" é mudança de frente, verso ou disciplina; só posição conta como inalterado | Contar posição como atualização | Baixo |
+| 23 | Posição é o índice no arquivo inteiro; importações diferentes podem empatar nos cartões novos | Posição global acumulada entre importações | Baixo |
+| 24 | Código escrito com os docs desta aba ainda provisórios, a pedido do pacote de trabalho | Esperar a aprovação | Depende da mudança; o esquema muda sem custo até a primeira instalação da V2 |
+| 25 | A confirmação de exclusão com cartões (US-09) fica para o pacote das telas; hoje nenhuma tela cria cartão | Ajustar a tela agora | Baixo, mas precisa entrar junto com a primeira tela que importa
 
 ## Antes de escrever código
 - Aprovar PRD, arquitetura, testes, dados e contrato desta aba.

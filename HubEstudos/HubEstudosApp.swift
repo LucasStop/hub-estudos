@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 @main
 struct HubEstudosApp: App {
@@ -8,7 +9,11 @@ struct HubEstudosApp: App {
 
     init() {
         let testing = ProcessInfo.processInfo.arguments.contains("-memoryStore")
-        container = try? Store.container(inMemory: testing)
+        container = try? testing ? Store.container(inMemory: true) : Store.openForApp()
+        if !testing, container != nil {
+            // The widget waits for the schema version before it reads the database.
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         library = container.map {
             Library(container: $0, notifications: testing ? SilentNotifications() : SystemNotifications())
         }

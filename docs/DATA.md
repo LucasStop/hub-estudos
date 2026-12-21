@@ -4,7 +4,7 @@ Modelo de dados, migrações e ciclo de vida da informação. Ligado a [ARCHITEC
 
 Status: provisório, pendente de revisão (2026-12-21)
 
-`SchemaV1` é o que existe no app hoje. `SchemaV2` é a proposta da aba Cartões, ainda sem código.
+`SchemaV1` é o que está instalado no iPhone. `SchemaV2`, da aba Cartões, está no código e ainda sem telas.
 
 ## 1. Armazenamento
 - Banco: SwiftData (SQLite), arquivo `Prazos.store` no App Group `group.br.com.lucasstopinski.HubEstudos`, compartilhado por app e widget. Sem servidor e sem cache ou fila. O arquivo JSON importado não é guardado.
@@ -31,7 +31,7 @@ erDiagram
 
 ## 4. Migrações
 - Ferramenta: `VersionedSchema` e `SchemaMigrationPlan` do SwiftData. V1 (1.0.0) para V2 (2.0.0) é um estágio leve, só com acréscimos.
-- Reversão: o SwiftData não oferece `down`. No lugar dele, o app copia `Prazos.store`, `-wal` e `-shm` para `backup-v1/` antes de migrar. Restaurar exige uma versão do app que recoloque a cópia; o que foi criado depois da migração se perde. Isto é uma exceção à regra de migração reversível do projeto.
+- Reversão: o SwiftData não oferece `down`. No lugar dele, o app copia `Prazos.store`, `-wal` e `-shm` para `backup-v1/`, na mesma pasta do banco, antes de migrar. Restaurar exige uma versão do app que recoloque a cópia; o que foi criado depois da migração se perde. Isto é uma exceção à regra de migração reversível do projeto.
 - No aparelho: instalar por cima, sem desinstalar. O app migra na primeira abertura; o widget só lê depois disso. Teste em [TESTING.md](TESTING.md).
 - Mudança destrutiva futura: em duas etapas, acrescentar e migrar, depois remover.
 
