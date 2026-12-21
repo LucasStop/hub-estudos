@@ -36,9 +36,9 @@ Status: provisório, pendente de revisão (2026-12-21)
 | 30 | Disciplinas sem cartão não aparecem na aba Cartões; lista em ordem alfabética | Mostrar todas; ordenar por vencidos | Baixo |
 | 31 | Confirmação de exclusão segue o diálogo do sistema já usado na T03: no iOS 26 abre como balão ancorado, sem botão "Cancelar" (toque fora cancela) | Folha própria na base, como no protótipo | Médio |
 
-## Antes de escrever código
+## Aprovações em aberto
 - Aprovar PRD, arquitetura, testes, dados e contrato desta aba.
-- Prototipar e aprovar as telas (baralhos, sessão, importação, vazio, erro, confirmação de exclusão) em [../design/telas.md](../design/telas.md).
+- Aprovar as telas já prototipadas e implementadas (baralhos, sessão, importação, vazio, erro, confirmação de exclusão) em [../design/telas.md](../design/telas.md).
 
 ## Protótipos (T06 a T11)
 
@@ -66,5 +66,5 @@ Status: provisório, pendente de revisão (2026-12-21)
 |---|---|---|---|
 | S1 | Implementado em Python 3 stdlib (sem dependências externas) | Script shell + `jq` | Baixo |
 | S2 | Saída padrão fora do git em `~/Documents/HubEstudos/cartoes.json`, reutilizando o próprio arquivo anterior para preservar IDs | Exigir `--output` sempre ou manter pasta com histórico | Baixo |
-| S3 | Executa `claude -p --tools "" --no-session-persistence --output-format text` com notas delimitadas em `<notes>` como dado passivo | Usar `--json-schema` do CLI | Baixo |
+| S3 | Executa `claude -p --tools "" --strict-mcp-config --safe-mode --no-session-persistence --output-format text` com notas delimitadas por tags com nonce como dado passivo | Usar `--json-schema` do CLI | Baixo |
 | S4 | Qualquer ID ausente do JSON anterior (inclusive inventado pelo modelo) recebe `uuid4` gerado no script; ID anterior duplicado na saída aborta sem gravar | Gerar novo UUID também na duplicata | Baixo |
