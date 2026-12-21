@@ -339,6 +339,23 @@ def write_output_atomically(output_path: Path, payload: dict[str, object]) -> No
         raise
 
 
+def keep_omitted_cards(payload: dict, previous_cards: list[dict[str, str]]) -> None:
+    """Mantém cartões que o modelo omitiu: sem isso o ID se perde e a próxima geração duplica o cartão."""
+    decks = {deck["subject"]: deck["cards"] for deck in payload["decks"]}
+    present = {card["id"] for cards in decks.values() for card in cards}
+    for card in previous_cards:
+        if card["id"] in present or not (card["subject"] and card["front"] and card["back"]):
+            continue
+        if card["subject"] not in decks:
+            decks[card["subject"]] = []
+            payload["decks"].append({"subject": card["subject"], "cards": decks[card["subject"]]})
+        decks[card["subject"]].append({key: card[key] for key in ("id", "front", "back")})
+    if sum(len(deck["cards"]) for deck in payload["decks"]) > MAX_CARDS:
+        raise CardGeneratorError(f"Arquivo grande demais: mais de {MAX_CARDS} cartões.")
+    if len(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")) >= MAX_BYTES:
+        raise CardGeneratorError(f"Arquivo grande demais: limite de {MAX_BYTES} bytes.")
+
+
 def generate_cards(
     notes_dir: Path,
     output_path: Path,
@@ -355,6 +372,7 @@ def generate_cards(
     prompt = build_prompt(notes, previous_cards)
     raw_output = invoke_claude(prompt, claude_bin=claude_bin, model=model, timeout=timeout)
     payload = parse_and_validate(raw_output, previous_ids=previous_ids)
+    keep_omitted_cards(payload, previous_cards)
     write_output_atomically(output_path, payload)
     return payload
 
