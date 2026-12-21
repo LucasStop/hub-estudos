@@ -33,3 +33,21 @@ Status: provisório, pendente de revisão (2026-12-21)
 ## Antes de escrever código
 - Aprovar PRD, arquitetura, testes, dados e contrato desta aba.
 - Prototipar e aprovar as telas (baralhos, sessão, importação, vazio, erro, confirmação de exclusão) em [../design/telas.md](../design/telas.md).
+
+## Protótipos (T06 a T11)
+
+Status: provisório, pendente de revisão (2026-12-21)
+
+| # | Escolha | Alternativa | Custo de mudar |
+|---|---|---|---|
+| P1 | "Importar" como botão de texto no topo de T06; no vazio, só o botão central | Botão de ícone, ou menu | Baixo |
+| P2 | Linha do baralho: disciplina, total e "N para hoje" ou "Em dia" | Selo numérico; ocultar baralho em dia | Baixo |
+| P3 | Sessão em tela cheia, sem abas, com fechar no topo e contador "3 de 5 · restam 3" | Navegação empilhada com abas; barra de progresso | Baixo |
+| P4 | Quatro botões de nota em uma linha, sem cor própria e sem mostrar o próximo intervalo | Grade 2x2; intervalo sob cada botão; destaque no "Bom" | Baixo; intervalo exige calcular na tela |
+| P5 | Fim da sessão com contagem e próxima revisão, um botão "Concluir" | Voltar direto à lista | Baixo |
+| P6 | Resultado da importação em tela com três contagens | Alerta curto | Baixo |
+| P7 | Erro e confirmação no componente Action Sheet do kit, na base da tela | Alert central do sistema no erro | Baixo |
+| P8 | Botão "Excluir disciplina e tudo" quando há entregas e cartões; só cartões informa o número | Repetir os dois números no botão | Baixo |
+| P9 | Sem estado de carregando: arquivo limitado a 5 MB | Indicador durante a importação | Baixo |
+| P10 | Mesmo padrão das telas T01 a T05: componentes do kit iOS e cores fixas nos quadros, sem variáveis próprias | Criar variáveis de cor no arquivo para todas as telas | Médio: refazer T01 a T11 |
+| P11 | Ícones em caractere (▤, ✓), como nas telas anteriores | SF Symbols | Baixo; o app usa SF Symbols de qualquer forma |
