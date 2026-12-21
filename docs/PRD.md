@@ -20,6 +20,20 @@ Fatia da semana 3: aba Prazos. Cartões e Inglês ganham histórias no início d
 | US-05 | Como estudante, quero um widget com os próximos prazos | Dado o widget na tela, quando altero uma entrega, então ele mostra as próximas 3 abertas; sem entregas, informa que não há prazos. |
 | US-06 | Como estudante, quero ver os prazos num calendário | Dado o alternador Lista/Calendário, quando escolho Calendário, então vejo o mês com os dias que têm entrega marcados; ao tocar num dia, vejo as entregas dele, ou a informação de que não há nenhuma. |
 
+### Aba Cartões
+
+Status: provisório, pendente de revisão (2026-12-21)
+
+O baralho é a própria disciplina da aba Prazos; não há cadastro separado de baralho. As telas dependem de protótipo aprovado em [../design/telas.md](../design/telas.md) antes do código. Formato do arquivo em [API.md](API.md).
+
+| ID | História | Critério de aceite (dado / quando / então) |
+|---|---|---|
+| US-07 | Como estudante, quero importar cartões de um arquivo JSON | Dado um arquivo válido escolhido no app Arquivos, quando importo, então os cartões entram no baralho da disciplina indicada, a disciplina é criada se não existir e o app informa quantos cartões são novos, atualizados e inalterados. |
+| US-08 | Como estudante, quero reimportar sem perder o progresso | Dado um cartão já estudado, quando importo um arquivo com o mesmo ID, então texto e disciplina são atualizados e o agendamento é mantido. Cartão que não está no arquivo continua no app. |
+| US-09 | Como estudante, quero um baralho por disciplina | Dadas disciplinas com cartões, quando abro a aba, então vejo cada uma com o total de cartões e quantos estão para hoje. Excluir uma disciplina com cartões pede confirmação, informa quantos cartões (e entregas) serão removidos e que o progresso se perde, mesmo que não haja entregas. |
+| US-10 | Como estudante, quero estudar com repetição espaçada | Dado um baralho com cartões para hoje, quando estudo, então vejo a frente, revelo o verso e respondo "Errei", "Difícil", "Bom" ou "Fácil"; o próximo dia do cartão segue o SM-2. "Errei" e "Difícil" voltam na mesma sessão até receberem "Bom" ou "Fácil". Sair no meio mantém o que já foi respondido. |
+| US-11 | Como estudante, quero saber quando não há o que fazer ou o arquivo está errado | Sem cartões, há estado vazio com atalho para importar. Com cartões e nenhum para hoje, o app diz isso e mostra a próxima data. Arquivo inválido mostra o motivo (e o cartão, quando houver) e não altera nada. |
+
 ## Implementation Decisions
 - Plataforma e stack: iOS 17+, SwiftUI, SwiftData, WidgetKit, Speech, AVFoundation
 - Partes do sistema: ver [ARCHITECTURE.md](ARCHITECTURE.md).
