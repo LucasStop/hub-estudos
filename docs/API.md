@@ -41,7 +41,7 @@ Qualquer erro recusa o arquivo inteiro; nada é gravado.
 | Não é JSON ou falta campo | O arquivo não é um baralho válido. Gere de novo. |
 | `formatVersion` diferente de `1` | Versão de formato não suportada. Atualize o app ou o script. |
 | `decks` ou `cards` vazio | O arquivo não tem cartões. |
-| Campo vazio ou ID fora da regra | Cartão inválido: informa disciplina, posição e campo. |
+| Campo vazio ou ID fora da regra | Cartão inválido: informa disciplina, posição e campo (sem nome de disciplina: posição do baralho). |
 | ID repetido | ID repetido: informa o ID. |
 
 ## Exemplo (fictício)

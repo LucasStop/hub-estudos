@@ -55,7 +55,7 @@ Regra do [SM-2 original](https://super-memory.org/english/ol/sm2.htm). Estado po
 
 ### Importação
 1. Ler o arquivo (acesso com escopo de segurança) e validar tudo conforme [API.md](API.md), sem gravar.
-2. Aplicar por `Library` em um único `save`: busca por `cardID`, atualiza conteúdo de quem existe e insere o resto. Falha faz `rollback`.
+2. Aplicar por `Library` em um único `save`: busca por `cardID`, atualiza conteúdo de quem existe e insere o resto. Falha faz `rollback`. "Atualizado" no resultado é quem mudou frente, verso ou disciplina; só mudar de posição conta como inalterado. A posição é o índice do cartão no arquivo inteiro.
 
 O upsert automático de atributo único do SwiftData não é usado, porque sobrescreveria o progresso. Cartão importado não reagenda avisos nem muda o widget.
 
@@ -63,7 +63,7 @@ O upsert automático de atributo único do SwiftData não é usado, porque sobre
 - `SchemaV1` fica congelado. `SchemaV2` (2.0.0) declara `Subject`, `Deadline` e `Card`; `Subject` ganha a relação `cards`. Os `typealias` e a conformidade `Dated` passam a apontar para o V2.
 - `SchemaMigrationPlan` com um estágio leve V1 para V2: só acrescenta entidade e relação vazia.
 - O arquivo continua `Prazos.store` no mesmo App Group. Outro nome abriria um banco vazio.
-- Antes da primeira abertura em V2, o app copia `Prazos.store`, `-wal` e `-shm` para `backup-v1/` no App Group (`-wal` e `-shm` só se existirem; copia para pasta temporária e renomeia; não sobrescreve cópia existente). Sem `Prazos.store` (instalação nova), não há cópia e o banco é criado direto em V2. A migração só é bloqueada quando há banco V1 e a cópia não se completa.
+- Antes da primeira abertura em V2, o app copia `Prazos.store`, `-wal` e `-shm` para `backup-v1/`, ao lado do banco no App Group (`-wal` e `-shm` só se existirem; copia para pasta temporária e renomeia; não sobrescreve cópia existente). Sem `Prazos.store` (instalação nova), não há cópia e o banco é criado direto em V2. A migração só é bloqueada quando há banco V1 e a cópia não se completa.
 - Só o app migra. Depois de abrir em V2 ele grava a versão do esquema no `UserDefaults` do grupo; o widget só abre o banco quando essa versão for 2 e, antes disso, mostra "Abra o app para carregar.". Logo após gravar a versão, o app chama `WidgetCenter.shared.reloadAllTimelines()`, para o widget não ficar nessa mensagem até a virada do dia.
 - Se abrir ou migrar falhar, o app mostra o erro atual e nunca apaga nem recria o banco.
 - Não há migração de volta. Ver [DATA.md](DATA.md).

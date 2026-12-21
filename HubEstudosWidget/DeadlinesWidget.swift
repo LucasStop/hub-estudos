@@ -30,7 +30,8 @@ struct Provider: TimelineProvider {
 
     private func load() -> [WidgetItem]? {
         do {
-            let context = ModelContext(try Store.container())
+            guard let container = try Store.containerForWidget() else { return nil }
+            let context = ModelContext(container)
             let all = try context.fetch(FetchDescriptor<Deadline>(predicate: #Predicate { !$0.isDone }))
             return Planner.open(all).prefix(3).map { WidgetItem(title: $0.title, due: $0.due) }
         } catch {
