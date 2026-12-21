@@ -1,6 +1,6 @@
 # Contrato do arquivo de cartões — Hub de Estudos
 
-Status: provisório, pendente de revisão (2026-12-21)
+Status: aprovado em 2026-12-21
 
 O app não tem API de rede. O único contrato é o arquivo JSON que um script fora do app gera (lendo notas Markdown e chamando `claude -p`) e que o app importa. O script não faz parte do app. Mudança neste contrato atualiza este arquivo, o importador e os testes no mesmo PR.
 

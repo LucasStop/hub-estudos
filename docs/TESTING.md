@@ -23,7 +23,7 @@ US-01 a US-03: unitário e integração, mais a jornada E2E. US-04: unitário do
 
 ## Aba Cartões
 
-Status: provisório, pendente de revisão (2026-12-21)
+Status: aprovado em 2026-12-21
 
 | Parte | Risco principal | Tipos | Ferramenta | Roda em |
 |---|---|---|---|---|

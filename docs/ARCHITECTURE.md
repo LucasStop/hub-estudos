@@ -32,7 +32,7 @@ Salvar, editar, concluir ou excluir grava no SwiftData, recalcula os avisos e re
 
 ## Aba Cartões
 
-Status: provisório, pendente de revisão (2026-12-21)
+Status: aprovado em 2026-12-21
 
 As linhas desta seção se somam às partes acima; o status da aba Prazos não muda.
 

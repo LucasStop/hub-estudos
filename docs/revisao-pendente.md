@@ -68,3 +68,10 @@ Status: provisório, pendente de revisão (2026-12-21)
 | S2 | Saída padrão fora do git em `~/Documents/HubEstudos/cartoes.json`, reutilizando o próprio arquivo anterior para preservar IDs | Exigir `--output` sempre ou manter pasta com histórico | Baixo |
 | S3 | Executa `claude -p --tools "" --strict-mcp-config --safe-mode --no-session-persistence --output-format text` com notas delimitadas por tags com nonce como dado passivo | Usar `--json-schema` do CLI | Baixo |
 | S4 | Qualquer ID ausente do JSON anterior (inclusive inventado pelo modelo) recebe `uuid4` gerado no script; ID anterior duplicado na saída aborta sem gravar | Gerar novo UUID também na duplicata | Baixo |
+
+## Decisões do Lucas (2026-12-21)
+
+- Docs da aba Cartões e protótipos T06 a T11: aprovados.
+- Excluir disciplina apaga os cartões junto: mantido.
+- Sem limite diário de cartões novos: mantido.
+- Em aberto: instalação no iPhone (migra os prazos reais) e pasta do Obsidian Vault a ser lida.

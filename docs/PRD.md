@@ -22,7 +22,7 @@ Fatia da semana 3: aba Prazos. Cartões e Inglês ganham histórias no início d
 
 ### Aba Cartões
 
-Status: provisório, pendente de revisão (2026-12-21)
+Status: aprovado em 2026-12-21
 
 O baralho é a própria disciplina da aba Prazos; não há cadastro separado de baralho. As telas dependem de protótipo aprovado em [../design/telas.md](../design/telas.md) antes do código. Formato do arquivo em [API.md](API.md).
 

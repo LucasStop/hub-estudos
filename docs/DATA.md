@@ -2,7 +2,7 @@
 
 Modelo de dados, migrações e ciclo de vida da informação. Ligado a [ARCHITECTURE.md](ARCHITECTURE.md) (parte Persistência) e a [TESTING.md](TESTING.md) (testes de integração e migração).
 
-Status: provisório, pendente de revisão (2026-12-21)
+Status: aprovado em 2026-12-21
 
 `SchemaV1` é o que está instalado no iPhone. `SchemaV2`, da aba Cartões, tem telas no código e ainda não foi instalado no iPhone.
 
