@@ -6,6 +6,8 @@ struct SubjectsView: View {
     @Query(sort: \Subject.name) private var subjects: [Subject]
     @State private var name = ""
     @State private var pendingDelete: Subject?
+    /// Name of the subject whose deletion dialog opens at once, for previews.
+    var confirming: String?
 
     var body: some View {
         Form {
@@ -32,18 +34,23 @@ struct SubjectsView: View {
             }
         }
         .navigationTitle("Disciplinas")
+        .onAppear { pendingDelete = subjects.first { $0.name == confirming } }
         .confirmationDialog(
             "Excluir \"\(pendingDelete?.name ?? "")\"?",
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
             titleVisibility: .visible,
             presenting: pendingDelete
         ) { subject in
-            Button(Planner.deletionCopy(deadlines: subject.deadlines.count).button, role: .destructive) {
+            Button(copy(for: subject).button, role: .destructive) {
                 library.delete(subject)
             }
         } message: { subject in
-            Text(Planner.deletionCopy(deadlines: subject.deadlines.count).message)
+            Text(copy(for: subject).message)
         }
+    }
+
+    private func copy(for subject: Subject) -> (button: String, message: String) {
+        Planner.deletionCopy(deadlines: subject.deadlines.count, cards: subject.cards.count)
     }
 
     private func add() {
@@ -51,7 +58,7 @@ struct SubjectsView: View {
     }
 
     private func remove(_ subject: Subject) {
-        if subject.deadlines.isEmpty {
+        if subject.deadlines.isEmpty && subject.cards.isEmpty {
             library.delete(subject)
         } else {
             pendingDelete = subject
@@ -77,6 +84,15 @@ struct SubjectRow: View {
 
 #Preview("Com disciplinas") {
     PreviewData.host(filled: true) { NavigationStack { SubjectsView() } }
+}
+
+#Preview("Excluir: entregas e cartões") {
+    PreviewData.host(filled: true, cards: .due) { NavigationStack { SubjectsView(confirming: "Redes") } }
+}
+
+#Preview("Excluir: só cartões, escuro") {
+    PreviewData.host(filled: false, cards: .due) { NavigationStack { SubjectsView(confirming: "Redes") } }
+        .preferredColorScheme(.dark)
 }
 
 #Preview("Vazio") {

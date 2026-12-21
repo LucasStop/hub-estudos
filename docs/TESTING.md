@@ -32,6 +32,8 @@ Status: provisório, pendente de revisão (2026-12-21)
 | Telas | Jornada quebrada | jornada E2E (importar, estudar, ver o resultado), previews | XCUITest, `#Preview` | local |
 | Aparelho | Migração real, escolher arquivo no app Arquivos | manual | iPhone | antes de fechar tarefa |
 
+A jornada usa `-importFile <caminho>` (só em DEBUG e com `-memoryStore`) no lugar do seletor de arquivos, que o XCUITest não controla. Escolher o arquivo no seletor é verificação manual no iPhone. As capturas saem como anexos do teste (`xcresulttool export attachments`).
+
 ### Casos obrigatórios
 - SM-2, cartão novo: Bom, Bom, Bom, Fácil, Difícil, Errei resulta em intervalos 1, 6, 15, 39, 96, 1 e EF 250, 250, 250, 260, 246, 246.
 - SM-2: EF não passa abaixo de 130; resposta às 23:59 e às 00:01 cai em dias diferentes; às 23:59 o cartão de amanhã ainda não está para hoje; mudar de fuso não altera o instante gravado em `nextReview`, só o dia calculado nas respostas seguintes.

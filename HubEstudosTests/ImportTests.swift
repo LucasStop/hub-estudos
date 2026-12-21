@@ -122,6 +122,14 @@ struct ImportTests {
         #expect(try subjects().isEmpty)
     }
 
+    @Test func savesEveryAnswer() throws {
+        try load([("Redes", [.init("a", "f", "v")])])
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        try library.answer(try cards()[0], grade: .good, now: now, calendar: .current)
+        library.context.rollback()
+        #expect(try cards()[0].repetitions == 1)
+    }
+
     @Test func readsFromAFileAndReportsAMissingOne() throws {
         let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).json")
         #expect(throws: DeckFile.Failure.unreadable) { try DeckFile(contentsOf: url) }

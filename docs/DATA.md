@@ -4,7 +4,7 @@ Modelo de dados, migrações e ciclo de vida da informação. Ligado a [ARCHITEC
 
 Status: provisório, pendente de revisão (2026-12-21)
 
-`SchemaV1` é o que está instalado no iPhone. `SchemaV2`, da aba Cartões, está no código e ainda sem telas.
+`SchemaV1` é o que está instalado no iPhone. `SchemaV2`, da aba Cartões, tem telas no código e ainda não foi instalado no iPhone.
 
 ## 1. Armazenamento
 - Banco: SwiftData (SQLite), arquivo `Prazos.store` no App Group `group.br.com.lucasstopinski.HubEstudos`, compartilhado por app e widget. Sem servidor e sem cache ou fila. O arquivo JSON importado não é guardado.

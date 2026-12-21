@@ -55,6 +55,17 @@ extension Library {
         return summary
     }
 
+    /// Saves each answer at once, so leaving mid-session keeps it. Reminders and widget are untouched.
+    func answer(_ card: Card, grade: SM2.Grade, now: Date, calendar: Calendar) throws {
+        card.review = SM2.answer(card.review, grade: grade, now: now, calendar: calendar)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
     private static func sameName(_ first: String, _ second: String) -> Bool {
         first.trimmingCharacters(in: .whitespacesAndNewlines)
             .compare(second, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame

@@ -82,6 +82,10 @@ Todo componente documenta: anatomia, variantes, tamanhos, estados e comportament
 | Grade do mês | hoje, selecionado, com entrega, atrasado | `HubEstudos/CalendarView.swift` |
 | Erro de campo | erro | `HubEstudos/DeadlineFormView.swift` |
 | Widget médio | cheio, vazio, falha de leitura | `HubEstudosWidget/DeadlinesWidget.swift` |
+| Linha de baralho | para hoje, em dia | `HubEstudos/CardsView.swift` |
+| Cartão de estudo | frente, verso | `HubEstudos/StudyView.swift` |
+| Botões de nota | uma linha, duas linhas com texto grande | `HubEstudos/StudyView.swift` |
+| Botão principal (cápsula, largura total) | padrão | `HubEstudos/StudyView.swift` |
 
 ## 5. Padrões de interface
 - Formulários: rótulo sempre visível, validação ao sair do campo, mensagem de erro ao lado do campo e acionável, foco vai para o primeiro erro.

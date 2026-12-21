@@ -29,6 +29,12 @@ Status: provisório, pendente de revisão (2026-12-21)
 | 23 | Posição é o índice no arquivo inteiro; importações diferentes podem empatar nos cartões novos | Posição global acumulada entre importações | Baixo |
 | 24 | Código escrito com os docs desta aba ainda provisórios, a pedido do pacote de trabalho | Esperar a aprovação | Depende da mudança; o esquema muda sem custo até a primeira instalação da V2 |
 | 25 | A confirmação de exclusão com cartões (US-09) fica para o pacote das telas; hoje nenhuma tela cria cartão | Ajustar a tela agora | Baixo, mas precisa entrar junto com a primeira tela que importa
+| 26 | Telas T06 a T11 implementadas com protótipos ainda em revisão, a pedido do pacote de trabalho (resolve também a linha 25) | Esperar a aprovação | Depende do que mudar no protótipo |
+| 27 | Baralho "Em dia" não abre e não mostra seta (o protótipo mostra seta) | Abrir a tela de nada para hoje | Baixo |
+| 28 | Erro de arquivo em alerta central, com o texto de `API.md` seguido de "Nada foi alterado." (P7 propunha folha na base) | Folha na base, como no protótipo | Baixo |
+| 29 | Botões com os estilos do sistema; no escuro o texto do botão principal é `onAccent` (escuro), não branco como no protótipo | Texto branco | Baixo |
+| 30 | Disciplinas sem cartão não aparecem na aba Cartões; lista em ordem alfabética | Mostrar todas; ordenar por vencidos | Baixo |
+| 31 | Confirmação de exclusão segue o diálogo do sistema já usado na T03: no iOS 26 abre como balão ancorado, sem botão "Cancelar" (toque fora cancela) | Folha própria na base, como no protótipo | Médio |
 
 ## Antes de escrever código
 - Aprovar PRD, arquitetura, testes, dados e contrato desta aba.
