@@ -19,6 +19,7 @@ US-01 a US-03: unitário e integração, mais a jornada E2E. US-04: unitário do
 - `xcodegen generate`
 - Unitários e integração: `xcodebuild test -scheme HubEstudos -destination 'platform=iOS Simulator,name=<iPhone>'`
 - Jornada E2E: `xcodebuild test -scheme HubEstudosUITests -destination 'platform=iOS Simulator,name=<iPhone>'`
+- Script de cartões: `python3 -m unittest discover -s scripts -v`
 
 ## Aba Cartões
 
@@ -31,6 +32,7 @@ Status: provisório, pendente de revisão (2026-12-21)
 | Persistência | Prazos perdidos na migração | migração em arquivo | Swift Testing com store em pasta temporária | local, PR |
 | Telas | Jornada quebrada | jornada E2E (importar, estudar, ver o resultado), previews | XCUITest, `#Preview` | local |
 | Aparelho | Migração real, escolher arquivo no app Arquivos | manual | iPhone | antes de fechar tarefa |
+| Script gerador | Leitura fora da pasta, injeção via nota, ID perdido ou JSON fora do contrato | unitário e CLI com fake | `unittest` (Python stdlib) com fixtures fictícias e `claude` falso injetado | local |
 
 A jornada usa `-importFile <caminho>` (só em DEBUG e com `-memoryStore`) no lugar do seletor de arquivos, que o XCUITest não controla. Escolher o arquivo no seletor é verificação manual no iPhone. As capturas saem como anexos do teste (`xcresulttool export attachments`).
 

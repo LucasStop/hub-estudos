@@ -25,6 +25,9 @@ jobs:
       - name: Gerar projeto
         run: xcodegen generate
 
+      - name: Testes do script de cartões
+        run: python3 -m unittest discover -s scripts
+
       - name: SwiftLint
         run: swiftlint --strict
 
