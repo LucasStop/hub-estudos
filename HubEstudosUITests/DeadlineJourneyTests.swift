@@ -34,6 +34,18 @@ final class DeadlineJourneyTests: XCTestCase {
         card.swipeRight()
         let complete = app.buttons["Concluir"]
         if complete.waitForExistence(timeout: 2) { complete.tap() }
-        XCTAssertTrue(app.staticTexts["Nenhum prazo"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Nenhum prazo aberto"].waitForExistence(timeout: 5))
+
+        XCTAssertTrue(app.buttons["done-header"].waitForExistence(timeout: 5))
+        app.buttons["done-header"].tap()
+        let reopen = app.buttons["Reabrir Apresentação"]
+        XCTAssertTrue(reopen.waitForExistence(timeout: 5))
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "concluidas"
+        shot.lifetime = .keepAlways
+        add(shot)
+        try app.performAccessibilityAudit(for: [.hitRegion, .sufficientElementDescription, .trait])
+        reopen.tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
     }
 }

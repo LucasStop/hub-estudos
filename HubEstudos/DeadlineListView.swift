@@ -7,10 +7,21 @@ struct DeadlineListView: View {
     let deadlines: [Deadline]
     let now: Date
     let edit: (DeadlineEditor) -> Void
+    @State private var showsDone: Bool
+
+    init(
+        deadlines: [Deadline], now: Date, showsDone: Bool = false, edit: @escaping (DeadlineEditor) -> Void
+    ) {
+        self.deadlines = deadlines
+        self.now = now
+        self.edit = edit
+        _showsDone = State(initialValue: showsDone)
+    }
 
     var body: some View {
         let (overdue, upcoming) = Planner.split(deadlines, now: now)
-        if overdue.isEmpty && upcoming.isEmpty {
+        let done = Planner.done(deadlines)
+        if overdue.isEmpty && upcoming.isEmpty && done.isEmpty {
             ContentUnavailableView {
                 Label("Nenhum prazo", systemImage: "clock")
             } description: {
@@ -25,6 +36,13 @@ struct DeadlineListView: View {
                 if library.access == .denied {
                     row { NoPermissionBanner() }
                 }
+                if overdue.isEmpty && upcoming.isEmpty {
+                    row {
+                        ContentUnavailableView(
+                            "Nenhum prazo aberto", systemImage: "clock", description: Text("Tudo entregue.")
+                        )
+                    }
+                }
                 if let next = upcoming.first {
                     item(next) { NextDeadlineCard(deadline: next, now: now) }
                 }
@@ -37,10 +55,41 @@ struct DeadlineListView: View {
                         item(deadline) { DeadlineRow(deadline: deadline, showsDate: true) }
                     }
                 }
+                if !done.isEmpty {
+                    row { doneHeader(count: done.count) }
+                    if showsDone {
+                        ForEach(done) { doneItem($0) }
+                    }
+                }
+            }
+            .onChange(of: done.isEmpty) { _, empty in
+                if empty { showsDone = false }
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
         }
+    }
+
+    private func doneHeader(count: Int) -> some View {
+        Button {
+            withAnimation { showsDone.toggle() }
+        } label: {
+            Label("Concluídas (\(count))", systemImage: showsDone ? "chevron.down" : "chevron.right")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(showsDone ? "Aberta" : "Recolhida")
+        .accessibilityIdentifier("done-header")
+    }
+
+    private func doneItem(_ deadline: Deadline) -> some View {
+        row { DeadlineRow(deadline: deadline, showsDate: true) }
+            .contentShape(Rectangle())
+            .onTapGesture { edit(DeadlineEditor(deadline: deadline)) }
+            .deadlineActions(deadline, library: library, edit: edit)
     }
 
     private func row(@ViewBuilder content: () -> some View) -> some View {
@@ -63,14 +112,17 @@ extension View {
     func deadlineActions(
         _ deadline: Deadline, library: Library, edit: @escaping (DeadlineEditor) -> Void
     ) -> some View {
-        swipeActions(edge: .leading) {
-            Button("Concluir", systemImage: "checkmark") { library.complete(deadline) }.tint(.green)
+        let title = deadline.isDone ? "Reabrir" : "Concluir"
+        let symbol = deadline.isDone ? "arrow.uturn.backward" : "checkmark"
+        let toggle = { deadline.isDone ? library.reopen(deadline) : library.complete(deadline) }
+        return swipeActions(edge: .leading) {
+            Button(title, systemImage: symbol, action: toggle).tint(.green)
         }
         .swipeActions(edge: .trailing) {
             Button("Excluir", systemImage: "trash", role: .destructive) { library.delete(deadline) }
         }
         .contextMenu {
-            Button("Concluir", systemImage: "checkmark") { library.complete(deadline) }
+            Button(title, systemImage: symbol, action: toggle)
             Button("Editar", systemImage: "pencil") { edit(DeadlineEditor(deadline: deadline)) }
             Button("Excluir", systemImage: "trash", role: .destructive) { library.delete(deadline) }
         }
@@ -79,6 +131,15 @@ extension View {
 
 #Preview("Cheia") {
     PreviewData.list(filled: true)
+}
+
+#Preview("Concluídas abertas") {
+    PreviewData.list(filled: true, done: 2, showsDone: true)
+}
+
+#Preview("Só concluídas, escuro") {
+    PreviewData.list(filled: true, done: 4)
+        .preferredColorScheme(.dark)
 }
 
 #Preview("Vazia") {

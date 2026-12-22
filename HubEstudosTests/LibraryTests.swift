@@ -85,4 +85,41 @@ struct LibraryTests {
         await library.sync().value
         #expect(await fake.pending.isEmpty)
     }
+
+    @Test func reopeningBringsTheRemindersBack() async throws {
+        library.save(nil, title: "Lista", due: due, subject: library.addSubject(named: "Redes"))
+        library.complete(try first())
+        await library.sync().value
+        #expect(await fake.pending.isEmpty)
+        library.reopen(try first())
+        await library.sync().value
+        #expect(await fake.pending.count == 2)
+    }
+
+    @Test func widgetIntentCompletesOnlyThatDeadline() throws {
+        let subject = library.addSubject(named: "Redes")
+        library.save(nil, title: "A", due: due, subject: subject)
+        library.save(nil, title: "B", due: due.addingTimeInterval(86_400), subject: subject)
+        let all = try library.context.fetch(FetchDescriptor<Deadline>())
+        let target = try #require(all.first { $0.title == "A" })
+        try CompleteDeadlineIntent.complete(target.uuid, in: library.context)
+        #expect(Planner.open(all).map(\.title) == ["B"])
+        #expect(Planner.done(all).map(\.title) == ["A"])
+    }
+
+    @Test func adoptsWhatAnotherContainerCompleted() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "store")
+        let app = Library(container: try Store.container(url: url), notifications: fake)
+        app.save(nil, title: "A", due: due, subject: app.addSubject(named: "Redes"))
+        let mine = try #require(try app.context.fetch(FetchDescriptor<Deadline>()).first)
+        let widget = try Store.container(url: url)
+        try CompleteDeadlineIntent.complete(mine.uuid, in: ModelContext(widget))
+        app.adoptWidgetCompletions()
+        await app.sync().value
+        #expect(mine.isDone)
+        #expect(await fake.pending.isEmpty)
+    }
 }

@@ -62,7 +62,9 @@ struct DeadlinesView: View {
             }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .active { library.sync() }
+            guard phase == .active else { return }
+            library.adoptWidgetCompletions()
+            library.sync()
         }
     }
 }
