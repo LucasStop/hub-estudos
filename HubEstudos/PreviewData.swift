@@ -29,9 +29,10 @@ enum PreviewData {
             .tint(Style.accent)
     }
 
-    static func list(filled: Bool) -> some View {
+    static func list(filled: Bool, done: Int = 0, showsDone: Bool = false) -> some View {
         let (library, items) = make(filled: filled)
-        return DeadlineListView(deadlines: items, now: .now) { _ in }.environment(library)
+        items.prefix(done).forEach(library.complete)
+        return DeadlineListView(deadlines: items, now: .now, showsDone: showsDone) { _ in }.environment(library)
     }
 
     static func calendar(filled: Bool) -> some View {

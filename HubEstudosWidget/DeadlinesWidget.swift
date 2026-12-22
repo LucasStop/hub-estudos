@@ -3,6 +3,7 @@ import SwiftUI
 import WidgetKit
 
 struct WidgetItem: Hashable {
+    var id = UUID()
     let title: String
     let due: Date
 }
@@ -33,7 +34,7 @@ struct Provider: TimelineProvider {
             guard let container = try Store.containerForWidget() else { return nil }
             let context = ModelContext(container)
             let all = try context.fetch(FetchDescriptor<Deadline>(predicate: #Predicate { !$0.isDone }))
-            return Planner.open(all).prefix(3).map { WidgetItem(title: $0.title, due: $0.due) }
+            return Planner.open(all).prefix(3).map { WidgetItem(id: $0.uuid, title: $0.title, due: $0.due) }
         } catch {
             return nil
         }
@@ -44,7 +45,7 @@ struct DeadlinesWidgetView: View {
     let entry: Entry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 2) {
             Text("Próximos prazos").font(.caption.bold()).foregroundStyle(Style.accent)
             if let items = entry.items {
                 if items.isEmpty {
@@ -62,7 +63,16 @@ struct DeadlinesWidgetView: View {
     private func row(_ item: WidgetItem) -> some View {
         let days = Planner.days(from: entry.date, to: item.due, calendar: Style.calendar)
         let late = item.due < entry.date
-        return HStack {
+        return HStack(spacing: 4) {
+            Button(intent: CompleteDeadlineIntent(id: item.id)) {
+                Image(systemName: "circle")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 36, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Concluir \(item.title)")
             Text(item.title).font(.subheadline).lineLimit(1)
             Spacer()
             if late {

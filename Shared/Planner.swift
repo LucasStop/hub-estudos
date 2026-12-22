@@ -14,6 +14,11 @@ enum Planner {
         items.filter { !$0.isDone }.sorted { $0.due < $1.due }
     }
 
+    /// Finished items, latest due date first: the schema does not record when each was finished.
+    static func done<Item: Dated>(_ items: [Item]) -> [Item] {
+        items.filter(\.isDone).sorted { $0.due > $1.due }
+    }
+
     static func split<Item: Dated>(_ items: [Item], now: Date) -> (overdue: [Item], upcoming: [Item]) {
         let sorted = open(items)
         return (sorted.filter { $0.due < now }, sorted.filter { $0.due >= now })

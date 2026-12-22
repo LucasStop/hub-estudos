@@ -19,6 +19,19 @@ private func date(_ month: Int, _ day: Int, _ hour: Int = 12, _ minute: Int = 0)
 }
 
 struct PlannerTests {
+    private struct Entry: Dated {
+        let due: Date
+        let isDone: Bool
+    }
+
+    @Test func doneListsOnlyFinishedItemsLatestDueFirst() {
+        let items = [(1, true), (3, true), (2, false)].map {
+            Entry(due: Date(timeIntervalSince1970: Double($0.0)), isDone: $0.1)
+        }
+        #expect(Planner.done(items).map(\.due.timeIntervalSince1970) == [3, 1])
+        #expect(Planner.done([Entry]()).isEmpty)
+    }
+
     @Test func splitsOpenItemsIntoOverdueAndUpcomingInDateOrder() {
         let now = date(12, 8)
         let items = [Item(due: date(12, 20)), Item(due: date(12, 7)), Item(due: date(12, 9)),

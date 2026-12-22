@@ -15,9 +15,9 @@ Fatia da semana 3: aba Prazos. Cartões e Inglês ganham histórias no início d
 |---|---|---|
 | US-01 | Como estudante, quero cadastrar disciplinas, para agrupar entregas | Dado um nome não vazio, quando salvo, então a disciplina fica disponível no cadastro de entrega. Excluir uma disciplina com entregas pede confirmação e remove as entregas junto. |
 | US-02 | Como estudante, quero cadastrar uma entrega | Dados título, disciplina, data e hora, quando salvo, então ela aparece na lista. Sem título ou disciplina, o formulário mostra o erro e não salva. |
-| US-03 | Como estudante, quero ver o que vence primeiro | Dadas entregas abertas, quando abro a aba, então vejo ordenadas por data, com as atrasadas identificadas por texto e ícone. Posso concluir, editar e excluir. Sem entregas, há estado vazio com atalho para cadastrar. |
+| US-03 | Como estudante, quero ver o que vence primeiro | Dadas entregas abertas, quando abro a aba, então vejo ordenadas por data, com as atrasadas identificadas por texto e ícone. Posso concluir, editar e excluir. As concluídas ficam numa seção recolhida no fim da lista, da data de entrega mais recente para a mais antiga, e podem ser reabertas, o que reagenda os avisos ainda no futuro. Sem entregas, há estado vazio com atalho para cadastrar. |
 | US-04 | Como estudante, quero ser avisado 48h e 24h antes | Dada uma entrega futura e permissão concedida, quando salvo, então os avisos ainda no futuro são agendados. Editar reagenda; concluir ou excluir cancela. Sem permissão, a tela informa que não haverá aviso. |
-| US-05 | Como estudante, quero um widget com os próximos prazos | Dado o widget na tela, quando altero uma entrega, então ele mostra as próximas 3 abertas; sem entregas, informa que não há prazos. |
+| US-05 | Como estudante, quero um widget com os próximos prazos | Dado o widget na tela, quando altero uma entrega, então ele mostra as próximas 3 abertas; sem entregas, informa que não há prazos. Tocar no círculo conclui a entrega sem abrir o app e cancela os avisos dela; desfazer é no app. |
 | US-06 | Como estudante, quero ver os prazos num calendário | Dado o alternador Lista/Calendário, quando escolho Calendário, então vejo o mês com os dias que têm entrega marcados; ao tocar num dia, vejo as entregas dele, ou a informação de que não há nenhuma. |
 
 ### Aba Cartões

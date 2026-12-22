@@ -55,8 +55,27 @@ final class Library {
         commit()
     }
 
+    /// Back to the open list; `commit` reschedules the reminders still in the future.
+    func reopen(_ deadline: Deadline) {
+        deadline.isDone = false
+        commit()
+    }
+
     func delete(_ deadline: Deadline) {
         context.delete(deadline)
+        commit()
+    }
+
+    /// The widget completes in another process and the main context does not see it: a fresh context does.
+    /// One way only, because the widget never reopens.
+    func adoptWidgetCompletions() {
+        let done = FetchDescriptor<Deadline>(predicate: #Predicate { $0.isDone })
+        guard let stored = try? ModelContext(container).fetch(done) else { return }
+        let ids = Set(stored.map(\.uuid))
+        let local = (try? context.fetch(FetchDescriptor<Deadline>())) ?? []
+        let stale = local.filter { !$0.isDone && ids.contains($0.uuid) }
+        guard !stale.isEmpty else { return }
+        for deadline in stale { deadline.isDone = true }
         commit()
     }
 

@@ -57,36 +57,44 @@ struct DeadlineRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if showsDate {
-                VStack {
-                    Text(Style.format(deadline.due, .dateTime.day())).font(.title3.bold())
-                    Text(Style.format(deadline.due, .dateTime.month(.abbreviated)))
-                        .font(.caption)
+            // One element for the text side: the row opens the editor when tapped.
+            HStack(spacing: 12) {
+                if showsDate {
+                    VStack {
+                        Text(Style.format(deadline.due, .dateTime.day())).font(.title3.bold())
+                        Text(Style.format(deadline.due, .dateTime.month(.abbreviated)))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(minWidth: 38)
+                }
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(Style.subjectColor(deadline.subject?.colorIndex))
+                    .frame(width: 4, height: 40)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(deadline.title).font(.headline)
+                        .strikethrough(deadline.isDone)
+                        .foregroundStyle(deadline.isDone ? .secondary : .primary)
+                    Text("\(deadline.subject?.name ?? "") · \(Style.time(deadline.due))")
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                .frame(minWidth: 38)
             }
-            RoundedRectangle(cornerRadius: 2)
-                .fill(Style.subjectColor(deadline.subject?.colorIndex))
-                .frame(width: 4, height: 40)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(deadline.title).font(.headline)
-                Text("\(deadline.subject?.name ?? "") · \(Style.time(deadline.due))")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
+            .frame(minHeight: 44)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
             Spacer()
             Button {
-                library.complete(deadline)
+                deadline.isDone ? library.reopen(deadline) : library.complete(deadline)
             } label: {
-                Image(systemName: "circle")
+                Image(systemName: deadline.isDone ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(deadline.isDone ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Concluir \(deadline.title)")
+            .accessibilityLabel("\(deadline.isDone ? "Reabrir" : "Concluir") \(deadline.title)")
         }
     }
 }
@@ -122,6 +130,13 @@ struct NoPermissionBanner: View {
 
 #Preview("Linha") {
     PreviewData.component { DeadlineRow(deadline: $0, showsDate: true) }
+}
+
+#Preview("Linha concluída") {
+    PreviewData.component {
+        $0.isDone = true
+        return DeadlineRow(deadline: $0, showsDate: true)
+    }
 }
 
 #Preview("Sem permissão") {
